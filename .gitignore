@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Lock files (use npm for deployment)
+pnpm-lock.yaml
+yarn.lock
+
 # Environment variables
 .env
 .env.local

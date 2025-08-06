@@ -1,16 +1,18 @@
 # Netlify configuration for Pico E-commerce React App
 
 [build]
-  # Build command
-  command = "npm run build"
-  
+  # Build command - use npm install instead of pnpm
+  command = "rm -f pnpm-lock.yaml && npm install --legacy-peer-deps && npm run build"
+
   # Directory to publish (Vite builds to 'dist' by default)
   publish = "dist"
-  
+
   # Environment variables for build
   [build.environment]
     NODE_VERSION = "18"
     NPM_VERSION = "9"
+    # Disable pnpm
+    NETLIFY_USE_PNPM = "false"
 
 # Redirect rules for SPA (Single Page Application)
 [[redirects]]
