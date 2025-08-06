@@ -36,7 +36,9 @@ export class CartService {
 
       return parsed.items || [];
     } catch (error) {
-      console.warn('Failed to load cart from localStorage:', error);
+      if (import.meta.env.DEV) {
+        console.warn('Failed to load cart from localStorage:', error);
+      }
       return [];
     }
   }
@@ -45,7 +47,9 @@ export class CartService {
     try {
       localStorage.removeItem(this.CART_STORAGE_KEY);
     } catch (error) {
-      console.warn('Failed to clear cart from localStorage:', error);
+      if (import.meta.env.DEV) {
+        console.warn('Failed to clear cart from localStorage:', error);
+      }
     }
   }
 
@@ -79,7 +83,9 @@ export class CartService {
     try {
       localStorage.removeItem(this.WISHLIST_STORAGE_KEY);
     } catch (error) {
-      console.warn('Failed to clear wishlist from localStorage:', error);
+      if (import.meta.env.DEV) {
+        console.warn('Failed to clear wishlist from localStorage:', error);
+      }
     }
   }
 
@@ -167,7 +173,7 @@ export class CartService {
     );
   }
 
-  static clearCartItems(cart) {
+  static clearCartItems() {
     return [];
   }
 

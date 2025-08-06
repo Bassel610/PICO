@@ -70,11 +70,11 @@ export class OrderService {
   }
 
   static generateOrderId() {
-    return `ORD-${Date.now()}-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
+    return `ORD-${Date.now()}-${Math.random().toString(36).substring(2, 11).toUpperCase()}`;
   }
 
   static generateTrackingNumber() {
-    return `TRK${Math.random().toString(36).substr(2, 12).toUpperCase()}`;
+    return `TRK${Math.random().toString(36).substring(2, 14).toUpperCase()}`;
   }
 
   static calculateDeliveryDate(shippingMethod = 'standard') {
@@ -184,7 +184,7 @@ export class OrderService {
     }
 
     const refund = {
-      id: `REF-${Date.now()}-${Math.random().toString(36).substr(2, 6).toUpperCase()}`,
+      id: `REF-${Date.now()}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`,
       orderId,
       items,
       reason,
