@@ -7,8 +7,8 @@ export default defineConfig({
 
   // Build optimizations
   build: {
-    // Enable minification
-    minify: 'terser',
+    // Enable minification (use esbuild instead of terser)
+    minify: 'esbuild',
 
     // Generate source maps for debugging (disable in production if needed)
     sourcemap: false,
