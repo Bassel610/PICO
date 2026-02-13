@@ -28,7 +28,7 @@ import { useMainContext } from '../Context/context';
 import OrderService from '../services/orderService';
 
 const OrderHistoryPage = ({ onBack }) => {
-  const { user } = useMainContext();
+  const { user, orderHistory, setOrderHistory } = useMainContext();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [expandedOrder, setExpandedOrder] = useState(null);
@@ -37,13 +37,16 @@ const OrderHistoryPage = ({ onBack }) => {
   useEffect(() => {
     loadOrders();
     loadStatistics();
-  }, []);
+  }, [orderHistory]);
 
   const loadOrders = async () => {
     try {
       setLoading(true);
+      // Load from OrderService which now persists to localStorage
       const userOrders = await OrderService.getUserOrders(user.id);
       setOrders(userOrders);
+      // Sync with context
+      setOrderHistory(userOrders);
     } catch (error) {
       console.error('Failed to load orders:', error);
     } finally {

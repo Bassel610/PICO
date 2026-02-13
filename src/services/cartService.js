@@ -1,8 +1,8 @@
 // Cart persistence and management service
 
 export class CartService {
-  static CART_STORAGE_KEY = 'pico_cart';
-  static WISHLIST_STORAGE_KEY = 'pico_wishlist';
+  static CART_STORAGE_KEY = 'picoCart';
+  static WISHLIST_STORAGE_KEY = 'picoWishlist';
   static CART_EXPIRY_DAYS = 7; // Cart expires after 7 days
 
   // Cart persistence methods

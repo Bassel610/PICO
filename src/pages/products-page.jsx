@@ -36,7 +36,7 @@ import ProductCard from '../Component/ProductCard';
 import SectionHeader from '../Component/SectionHeader';
 import ProductFilters from '../Component/ProductFilters';
 
-const ProductsPage = ({ category = 'all', onProductClick, onCategoryFilter }) => {
+const ProductsPage = ({ category = 'all', onCategoryFilter }) => {
   const {
     products,
     searchQuery,
@@ -219,7 +219,7 @@ const ProductsPage = ({ category = 'all', onProductClick, onCategoryFilter }) =>
           subtitle={category !== 'all' ? 'Shop by Category' : 'Our Products'}
         />
 
-        <Grid container spacing={3}>
+        <Grid  container spacing={3}>
           {/* Filters Sidebar - Desktop */}
           {!isMobile && (
             <Grid item md={3}>
@@ -230,8 +230,15 @@ const ProductsPage = ({ category = 'all', onProductClick, onCategoryFilter }) =>
           )}
 
           {/* Main Content */}
-          <Grid item xs={12} md={9}>
-            {/* Search and Controls */}
+          <Grid
+            item
+            xs={12}
+            md={9}
+            p={2}
+            sx={{
+              pl: '8px !important',
+            }}
+          >            {/* Search and Controls */}
             <Box sx={{ mb: 4 }}>
               <Grid container spacing={3} alignItems="center">
                 {/* Search Bar */}
@@ -286,6 +293,8 @@ const ProductsPage = ({ category = 'all', onProductClick, onCategoryFilter }) =>
                 {/* View Mode Toggle */}
                 <Grid item xs={12} sm={6} md={3}>
                   <Stack direction="row" justifyContent="space-between" alignItems="center">
+                {!isMobile &&
+                <>
                     <ToggleButtonGroup
                       value={viewMode}
                       exclusive
@@ -300,6 +309,8 @@ const ProductsPage = ({ category = 'all', onProductClick, onCategoryFilter }) =>
                       </ToggleButton>
                     </ToggleButtonGroup>
 
+              </>
+                }
                     <Typography variant="body2" color="text.secondary">
                       {filteredAndSortedProducts.length} products
                     </Typography>
@@ -408,6 +419,7 @@ const ProductsPage = ({ category = 'all', onProductClick, onCategoryFilter }) =>
                       sm={viewMode === 'list' ? 12 : 6}
                       md={viewMode === 'list' ? 12 : 4}
                       key={product.id}
+                      sx={{pl : "8px !important"}}
                     >
                       <ProductCard product={product} variant={viewMode} />
                     </Grid>

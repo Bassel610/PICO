@@ -27,7 +27,7 @@ import { useMainContext } from '../Context/context';
 import AuthService from '../services/authService';
 
 const LoginForm = ({ onSwitchToRegister, onForgotPassword, onClose }) => {
-  const { setUser, setLoading } = useMainContext();
+  const { setUser } = useMainContext();
   
   const [formData, setFormData] = useState({
     email: '',
@@ -124,6 +124,7 @@ const LoginForm = ({ onSwitchToRegister, onForgotPassword, onClose }) => {
       onClose?.();
       
     } catch (error) {
+      console.log(error)
       setGeneralError(`Failed to login with ${provider}. Please try again.`);
     } finally {
       setIsLoading(false);
@@ -298,9 +299,9 @@ const LoginForm = ({ onSwitchToRegister, onForgotPassword, onClose }) => {
           startIcon={<Google />}
           onClick={() => handleSocialLogin('google')}
           disabled={isLoading}
+          color="inherit"
           sx={{
             borderColor: 'var(--color-border-light)',
-            color: 'var(--color-text-primary)',
             py: 1.5,
             borderRadius: 2,
             textTransform: 'none',
@@ -320,10 +321,10 @@ const LoginForm = ({ onSwitchToRegister, onForgotPassword, onClose }) => {
             startIcon={<Facebook />}
             onClick={() => handleSocialLogin('facebook')}
             disabled={isLoading}
+            color="inherit"
             sx={{
               flex: 1,
               borderColor: 'var(--color-border-light)',
-              color: 'var(--color-text-primary)',
               py: 1.5,
               borderRadius: 2,
               textTransform: 'none',
@@ -342,10 +343,10 @@ const LoginForm = ({ onSwitchToRegister, onForgotPassword, onClose }) => {
             startIcon={<Apple />}
             onClick={() => handleSocialLogin('apple')}
             disabled={isLoading}
+            color="inherit"
             sx={{
               flex: 1,
               borderColor: 'var(--color-border-light)',
-              color: 'var(--color-text-primary)',
               py: 1.5,
               borderRadius: 2,
               textTransform: 'none',

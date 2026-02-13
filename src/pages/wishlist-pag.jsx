@@ -26,11 +26,11 @@ import {
 import { useMainContext } from '../Context/context';
 
 const WishlistPage = ({ onBack }) => {
-  const { wishlist, addToCart, removeFromWishlist } = useMainContext();
+  const { wishlist, addToCart, removeFromWishlist, clearWishlist } = useMainContext();
 
   const handleClearWishlist = () => {
     if (window.confirm('Are you sure you want to clear your wishlist?')) {
-      wishlist.forEach(item => removeFromWishlist(item.id));
+      clearWishlist();
     }
   };
 

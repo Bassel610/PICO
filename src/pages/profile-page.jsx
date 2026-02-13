@@ -18,6 +18,7 @@ import {
 } from '@mui/icons-material';
 import UserProfile from '../Component/UserProfile';
 import OrderHistoryPage from './order-history-page';
+import PaymentAnalytics from '../Component/PaymentAnalytics';
 import { useMainContext } from '../Context/context';
 
 const ProfilePage = ({ onBack }) => {
@@ -55,6 +56,11 @@ const ProfilePage = ({ onBack }) => {
           </Typography>
         </Box>
       ),
+    },
+    {
+      label: 'Payment Analytics',
+      icon: <ShoppingBag />,
+      component: <PaymentAnalytics />,
     },
     {
       label: 'Security',

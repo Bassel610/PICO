@@ -4,9 +4,7 @@ import {
   Card,
   CardContent,
   IconButton,
-  Button,
   Stack,
-  Divider,
   Avatar,
   Chip,
   Alert,
@@ -229,42 +227,6 @@ const CartSummary = ({ cart, editable = true }) => {
         ))}
       </Stack>
 
-      {/* Cart Actions */}
-      {editable && (
-        <Box sx={{ mt: 3, pt: 3, borderTop: '1px solid var(--color-border-light)' }}>
-          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2}>
-            <Button
-              variant="outlined"
-              size="large"
-              sx={{
-                borderColor: 'var(--color-neutral-400)',
-                color: 'var(--color-text-secondary)',
-                textTransform: 'none',
-                '&:hover': {
-                  borderColor: 'var(--color-primary)',
-                  color: 'var(--color-primary)',
-                },
-              }}
-            >
-              Continue Shopping
-            </Button>
-            
-            <Button
-              variant="outlined"
-              size="large"
-              color="error"
-              sx={{
-                textTransform: 'none',
-                '&:hover': {
-                  backgroundColor: 'var(--color-error-light)',
-                },
-              }}
-            >
-              Clear Cart
-            </Button>
-          </Stack>
-        </Box>
-      )}
 
       {/* Savings Summary */}
       {cart.some(item => item.originalPrice > item.price) && (

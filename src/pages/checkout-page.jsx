@@ -28,9 +28,11 @@ import CartSummary from '../Component/CartSummary';
 import ShippingForm from '../Component/ShippingForm';
 import PaymentForm from '../Component/PaymentForm';
 import OrderConfirmation from '../Component/OrderConfirmation';
+import OrderService from '../services/orderService';
+import PaymentAnalyticsService from '../services/paymentAnalyticsService';
 
 const CheckoutPage = ({ onBack }) => {
-  const { cart, cartTotal, cartCount, user, clearCart } = useMainContext();
+  const { cart, cartTotal, cartCount, user, clearCart, savePaymentDetails, addOrder } = useMainContext();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
@@ -108,10 +110,75 @@ const CheckoutPage = ({ onBack }) => {
     // Simulate payment processing
     await new Promise(resolve => setTimeout(resolve, 2000));
     
-    // Generate order ID
-    const orderId = `ORD-${Date.now()}-${Math.random().toString(36).substr(2, 9).toUpperCase()}`;
+    // Calculate order totals
+    const shippingCost = cartTotal >= 50 ? 0 : 5.99;
+    const tax = cartTotal * 0.08;
+    const total = cartTotal + shippingCost + tax;
+
+    // Create order data
+    const newOrder = {
+      userId: user?.id || 'guest',
+      cart: cart.map(item => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        quantity: item.quantity,
+        image: item.image,
+      })),
+      shipping: orderData.shipping,
+      payment: {
+        method: orderData.payment.paymentMethod || 'card',
+        timestamp: Date.now(),
+        processedAt: new Date().toISOString(),
+        // Don't store sensitive payment info
+      },
+      subtotal: cartTotal,
+      shippingCost,
+      tax,
+      total,
+    };
+
+    // Save order using OrderService
+    const savedOrder = await OrderService.createOrder(newOrder);
     
-    setOrderData(prev => ({ ...prev, orderId }));
+    // Record payment analytics
+    PaymentAnalyticsService.recordPayment({
+      orderId: savedOrder.id,
+      userId: user?.id || 'guest',
+      amount: total,
+      subtotal: cartTotal,
+      tax: tax,
+      shipping: shippingCost,
+      method: orderData.payment.paymentMethod || 'card',
+      status: 'completed',
+      cardType: orderData.payment.cardType,
+      cardLast4: orderData.payment.cardNumber ? orderData.payment.cardNumber.replace(/\s/g, '').slice(-4) : '',
+      billingAddress: {
+        firstName: orderData.payment.billingFirstName,
+        lastName: orderData.payment.billingLastName,
+        address: orderData.payment.billingAddress1,
+        city: orderData.payment.billingCity,
+        state: orderData.payment.billingState,
+        zipCode: orderData.payment.billingZipCode,
+        country: orderData.payment.billingCountry,
+      },
+      items: cart.map(item => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        quantity: item.quantity,
+      })),
+    });
+    
+    // Save to context for immediate access
+    addOrder(savedOrder);
+
+    // Save payment details if requested (without sensitive data)
+    if (orderData.payment.savePaymentInfo) {
+      savePaymentDetails(orderData.payment);
+    }
+    
+    setOrderData(prev => ({ ...prev, orderId: savedOrder.id, order: savedOrder }));
     setActiveStep(3);
     
     // Clear cart after successful payment

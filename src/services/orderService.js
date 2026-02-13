@@ -1,7 +1,36 @@
 // Order management service
 
 export class OrderService {
+  static ORDERS_STORAGE_KEY = 'picoOrders';
   static orders = []; // In-memory storage for demo
+
+  // Load orders from localStorage
+  static loadOrders() {
+    try {
+      const ordersData = localStorage.getItem(this.ORDERS_STORAGE_KEY);
+      if (ordersData) {
+        this.orders = JSON.parse(ordersData);
+      }
+      return this.orders;
+    } catch (error) {
+      console.warn('Failed to load orders from localStorage:', error);
+      return [];
+    }
+  }
+
+  // Save orders to localStorage
+  static saveOrders() {
+    try {
+      localStorage.setItem(this.ORDERS_STORAGE_KEY, JSON.stringify(this.orders));
+    } catch (error) {
+      console.warn('Failed to save orders to localStorage:', error);
+    }
+  }
+
+  // Initialize orders on service load
+  static {
+    this.loadOrders();
+  }
 
   static async createOrder(orderData) {
     const order = {
@@ -15,6 +44,7 @@ export class OrderService {
     };
 
     this.orders.push(order);
+    this.saveOrders(); // Save to localStorage
     
     // Simulate API call delay
     await this.delay(500);
@@ -50,6 +80,8 @@ export class OrderService {
         timestamp: new Date().toISOString(),
         note: this.getStatusNote(status),
       });
+
+      this.saveOrders(); // Save to localStorage
     }
     
     return order;
@@ -172,6 +204,8 @@ export class OrderService {
     order.cancellationReason = reason;
     order.updatedAt = new Date().toISOString();
 
+    this.saveOrders(); // Save to localStorage
+
     return order;
   }
 
@@ -199,6 +233,8 @@ export class OrderService {
       order.refunds = [];
     }
     order.refunds.push(refund);
+
+    this.saveOrders(); // Save to localStorage
 
     return refund;
   }

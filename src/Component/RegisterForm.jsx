@@ -10,7 +10,6 @@ import {
   IconButton,
   FormControlLabel,
   Checkbox,
-  Divider,
   Stack,
   CircularProgress,
   Grid,
@@ -22,9 +21,6 @@ import {
   Phone,
   Visibility,
   VisibilityOff,
-  Google,
-  Facebook,
-  Apple,
 } from '@mui/icons-material';
 import { useMainContext } from '../Context/context';
 import AuthService from '../services/authService';
@@ -137,38 +133,38 @@ const RegisterForm = ({ onSwitchToLogin, onClose }) => {
     }
   };
 
-  const handleSocialRegister = async (provider) => {
-    setIsLoading(true);
-    setGeneralError('');
+  // const handleSocialRegister = async (provider) => {
+  //   setIsLoading(true);
+  //   setGeneralError('');
 
-    try {
-      // Simulate social registration
-      await new Promise(resolve => setTimeout(resolve, 1500));
+  //   try {
+  //     // Simulate social registration
+  //     await new Promise(resolve => setTimeout(resolve, 1500));
       
-      // For demo, create a mock social user
-      const mockUser = {
-        id: Date.now(),
-        email: `user@${provider}.com`,
-        firstName: 'Social',
-        lastName: 'User',
-        avatar: `https://ui-avatars.com/api/?name=Social+User&background=A61A35&color=fff&size=150`,
-        isEmailVerified: true,
-        preferences: {
-          newsletter: true,
-          notifications: true,
-          theme: 'light',
-        },
-      };
+  //     // For demo, create a mock social user
+  //     const mockUser = {
+  //       id: Date.now(),
+  //       email: `user@${provider}.com`,
+  //       firstName: 'Social',
+  //       lastName: 'User',
+  //       avatar: `https://ui-avatars.com/api/?name=Social+User&background=A61A35&color=fff&size=150`,
+  //       isEmailVerified: true,
+  //       preferences: {
+  //         newsletter: true,
+  //         notifications: true,
+  //         theme: 'light',
+  //       },
+  //     };
 
-      setUser(mockUser);
-      onClose?.();
+  //     setUser(mockUser);
+  //     onClose?.();
       
-    } catch (error) {
-      setGeneralError(`Failed to register with ${provider}. Please try again.`);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  //   } catch (error) {
+  //     setGeneralError(`Failed to register with ${provider}. Please try again.`);
+  //   } finally {
+  //     setIsLoading(false);
+  //   }
+  // };
 
   return (
     <Box sx={{ width: '100%', maxWidth: 500, mx: 'auto' }}>
@@ -195,27 +191,27 @@ const RegisterForm = ({ onSwitchToLogin, onClose }) => {
           {/* Name Fields */}
           <Grid container spacing={2}>
             <Grid item xs={12} sm={6}>
-              <TextField
-                fullWidth
-                label="First Name"
-                value={formData.firstName}
-                onChange={(e) => handleChange('firstName', e.target.value)}
-                error={!!errors.firstName}
-                helperText={errors.firstName}
-                disabled={isLoading}
-                InputProps={{
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <Person color="action" />
-                    </InputAdornment>
-                  ),
-                }}
-                sx={{
-                  '& .MuiOutlinedInput-root': {
-                    borderRadius: 2,
-                  },
-                }}
-              />
+                <TextField
+                  fullWidth
+                  label="First Name"
+                  value={formData.firstName}
+                  onChange={(e) => handleChange('firstName', e.target.value)}
+                  error={!!errors.firstName}
+                  helperText={errors.firstName}
+                  disabled={isLoading}
+                  InputProps={{
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <Person color="action" />
+                      </InputAdornment>
+                    ),
+                  }}
+                  sx={{
+                    '& .MuiOutlinedInput-root': {
+                      borderRadius: 2,
+                    },
+                  }}
+                />
             </Grid>
             <Grid item xs={12} sm={6}>
               <TextField

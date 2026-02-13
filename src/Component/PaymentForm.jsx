@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useMainContext } from '../Context/context';
 import {
   Box,
   Typography,
@@ -32,6 +33,8 @@ import {
 } from '@mui/icons-material';
 
 const PaymentForm = ({ data, onChange, total, shipping }) => {
+  const { savedPaymentDetails, savePaymentDetails } = useMainContext();
+  
   const [formData, setFormData] = useState({
     paymentMethod: 'card',
     cardNumber: '',
@@ -52,6 +55,24 @@ const PaymentForm = ({ data, onChange, total, shipping }) => {
 
   const [showCvv, setShowCvv] = useState(false);
   const [errors, setErrors] = useState({});
+
+  // Load saved payment details on mount
+  useEffect(() => {
+    if (savedPaymentDetails && !data.cardholderName) {
+      setFormData(prev => ({
+        ...prev,
+        cardholderName: savedPaymentDetails.cardholderName || '',
+        billingAddress: savedPaymentDetails.billingAddress || 'same',
+        billingFirstName: savedPaymentDetails.billingFirstName || '',
+        billingLastName: savedPaymentDetails.billingLastName || '',
+        billingAddress1: savedPaymentDetails.billingAddress1 || '',
+        billingCity: savedPaymentDetails.billingCity || '',
+        billingState: savedPaymentDetails.billingState || '',
+        billingZipCode: savedPaymentDetails.billingZipCode || '',
+        billingCountry: savedPaymentDetails.billingCountry || 'United States',
+      }));
+    }
+  }, [savedPaymentDetails, data.cardholderName]);
 
   const handleChange = (field, value) => {
     let processedValue = value;

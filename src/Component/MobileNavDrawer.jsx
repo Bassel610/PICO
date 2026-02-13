@@ -12,8 +12,6 @@ import {
   Avatar,
   Stack,
   Badge,
-  useTheme,
-  useMediaQuery,
 } from '@mui/material';
 import {
   Close,
@@ -40,8 +38,6 @@ const MobileNavDrawer = ({
   onAuthClick 
 }) => {
   const { user, cartCount, wishlist } = useMainContext();
-  const theme = useTheme();
-  const isMobile = useMediaQuery(theme.breakpoints.down('md'));
 
   const navigationItems = [
     {
@@ -105,7 +101,7 @@ const MobileNavDrawer = ({
         '& .MuiDrawer-paper': {
           width: { xs: '85vw', sm: 320 },
           maxWidth: '100vw',
-          backgroundColor: 'var(--color-background-default)',
+          backgroundColor: 'white',
         },
       }}
     >
@@ -159,10 +155,10 @@ const MobileNavDrawer = ({
             </Stack>
           ) : (
             <Box>
-              <Typography variant="h5" sx={{ fontWeight: 700, mb: 1 }}>
+              <Typography variant="h5"  sx={{ fontWeight: 700, mb: 1, color : "white" }}>
                 Welcome to Pico
               </Typography>
-              <Typography variant="body2" sx={{ opacity: 0.9 }}>
+              <Typography variant="body2" sx={{ opacity: 0.9, color : "black" }}>
                 Fresh, organic produce delivered
               </Typography>
             </Box>
