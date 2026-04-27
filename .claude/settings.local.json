@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(firebase --version)",
+      "Bash(firebase projects:list)",
+      "Bash(firebase projects:create pico-shop-app --display-name \"PICO Shop\")",
+      "Bash(firebase firestore:databases:create \"\\(default\\)\" --project pico-shop-app --location us-central1)",
+      "Bash(gcloud --version)",
+      "Bash(firebase apps:create WEB \"PICO Web\" --project pico-shop-app)",
+      "Bash(firebase apps:sdkconfig WEB 1:977421900363:web:94d21bfa194c437da48bce --project pico-shop-app)",
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(firebase --help)",
+      "Bash(firebase firestore *)",
+      "Bash(firebase firestore:databases:list --project data-nile-f1e10)",
+      "Bash(firebase deploy *)",
+      "Bash(curl -s http://localhost:4000/health)",
+      "Bash(curl -s \"http://localhost:4000/api/products?limit=3\")"
+    ]
+  }
+}

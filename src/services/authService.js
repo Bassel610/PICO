@@ -1,366 +1,136 @@
-// Authentication service with dummy implementation
+import {
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  sendPasswordResetEmail,
+  updatePassword,
+  reauthenticateWithCredential,
+  EmailAuthProvider,
+  updateProfile as fbUpdateProfile,
+} from 'firebase/auth';
+import { auth } from './firebase.js';
+import { apiFetch } from './httpClient.js';
+
+const USER_CACHE_KEY = 'pico_user';
+
+function cacheUser(profile) {
+  if (profile) localStorage.setItem(USER_CACHE_KEY, JSON.stringify(profile));
+  else localStorage.removeItem(USER_CACHE_KEY);
+}
 
 export class AuthService {
-  static USER_STORAGE_KEY = 'pico_user';
-  static SESSION_STORAGE_KEY = 'pico_session';
-  static SESSION_DURATION = 24 * 60 * 60 * 1000; // 24 hours
-
-  // Mock user database
-  static users = [
-    {
-      id: 1,
-      email: 'john.doe@example.com',
-      password: 'password123', // In real app, this would be hashed
-      firstName: 'John',
-      lastName: 'Doe',
-      phone: '+1 (555) 123-4567',
-      address: '123 Main Street',
-      city: 'New York',
-      state: 'NY',
-      zipCode: '10001',
-      country: 'United States',
-      dateOfBirth: '1990-01-15',
-      avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face',
-      isEmailVerified: true,
-      preferences: {
-        newsletter: true,
-        notifications: true,
-        theme: 'light',
-      },
-      createdAt: '2023-01-15T10:30:00Z',
-      lastLoginAt: null,
-    },
-    {
-      id: 2,
-      email: 'jane.smith@example.com',
-      password: 'password456',
-      firstName: 'Jane',
-      lastName: 'Smith',
-      phone: '+1 (555) 987-6543',
-      address: '456 Oak Avenue',
-      city: 'Los Angeles',
-      state: 'CA',
-      zipCode: '90210',
-      country: 'United States',
-      dateOfBirth: '1985-03-22',
-      avatar: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face',
-      isEmailVerified: true,
-      preferences: {
-        newsletter: false,
-        notifications: true,
-        theme: 'dark',
-      },
-      createdAt: '2023-02-10T14:20:00Z',
-      lastLoginAt: null,
-    },
-  ];
-
-  // Authentication methods
   static async login(email, password) {
-    // Simulate API delay
-    await this.delay(1500);
-
-    const user = this.users.find(u => u.email.toLowerCase() === email.toLowerCase());
-    
-    if (!user) {
-      throw new Error('User not found. Please check your email address.');
-    }
-
-    if (user.password !== password) {
-      throw new Error('Invalid password. Please try again.');
-    }
-
-    // Update last login
-    user.lastLoginAt = new Date().toISOString();
-
-    // Create session
-    const session = this.createSession(user);
-    
-    // Save to storage
-    this.saveUser(user);
-    this.saveSession(session);
-
-    return {
-      user: this.sanitizeUser(user),
-      session,
-      token: session.token,
-    };
+    const cred = await signInWithEmailAndPassword(auth, email, password);
+    const profile = await this.fetchProfile();
+    cacheUser(profile);
+    return { user: profile, token: await cred.user.getIdToken() };
   }
 
-  static async register(userData) {
-    // Simulate API delay
-    await this.delay(2000);
-
-    const { email, password, firstName, lastName, phone } = userData;
-
-    // Validate required fields
-    if (!email || !password || !firstName || !lastName) {
+  static async register({ email, password, firstName, lastName, phone = '' }) {
+    if (!email || !password || !firstName || !lastName)
       throw new Error('Please fill in all required fields.');
-    }
+    if (password.length < 8 || !/\d/.test(password))
+      throw new Error('Password must be at least 8 characters and contain a number.');
 
-    // Validate email format
-    if (!this.validateEmail(email)) {
-      throw new Error('Please enter a valid email address.');
-    }
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    await fbUpdateProfile(cred.user, { displayName: `${firstName} ${lastName}` });
 
-    // Validate password strength
-    if (!this.validatePassword(password)) {
-      throw new Error('Password must be at least 8 characters long and contain at least one number.');
-    }
-
-    // Check if user already exists
-    const existingUser = this.users.find(u => u.email.toLowerCase() === email.toLowerCase());
-    if (existingUser) {
-      throw new Error('An account with this email already exists.');
-    }
-
-    // Create new user
-    const newUser = {
-      id: this.users.length + 1,
-      email: email.toLowerCase(),
-      password, // In real app, this would be hashed
-      firstName,
-      lastName,
-      phone: phone || '',
-      address: '',
-      city: '',
-      state: '',
-      zipCode: '',
-      country: 'United States',
-      dateOfBirth: '',
-      avatar: `https://ui-avatars.com/api/?name=${firstName}+${lastName}&background=A61A35&color=fff&size=150`,
-      isEmailVerified: false,
-      preferences: {
-        newsletter: true,
-        notifications: true,
-        theme: 'light',
-      },
-      createdAt: new Date().toISOString(),
-      lastLoginAt: null,
-    };
-
-    // Add to users array
-    this.users.push(newUser);
-
-    // Create session
-    const session = this.createSession(newUser);
-    
-    // Save to storage
-    this.saveUser(newUser);
-    this.saveSession(session);
-
-    return {
-      user: this.sanitizeUser(newUser),
-      session,
-      token: session.token,
-    };
+    const { profile } = await apiFetch('/auth/register-profile', {
+      method: 'POST',
+      auth: true,
+      body: { firstName, lastName, phone },
+    });
+    cacheUser(profile);
+    return { user: profile, token: await cred.user.getIdToken() };
   }
 
   static async logout() {
-    // Simulate API delay
-    await this.delay(500);
-
-    // Clear storage
-    this.clearUser();
-    this.clearSession();
-
+    await signOut(auth);
+    cacheUser(null);
     return { success: true };
   }
 
+  static async fetchProfile() {
+    if (!auth.currentUser) return null;
+    return apiFetch('/auth/me', { auth: true });
+  }
+
   static async getCurrentUser() {
-    const session = this.getSession();
-    
-    if (!session || !this.isSessionValid(session)) {
-      return null;
-    }
-
-    const user = this.getUser();
-    if (!user) {
-      return null;
-    }
-
-    return this.sanitizeUser(user);
+    if (!auth.currentUser) return null;
+    return this.fetchProfile();
   }
 
-  static async updateProfile(userId, updates) {
-    await this.delay(1000);
-
-    const userIndex = this.users.findIndex(u => u.id === userId);
-    if (userIndex === -1) {
-      throw new Error('User not found.');
-    }
-
-    // Validate email if being updated
-    if (updates.email && updates.email !== this.users[userIndex].email) {
-      if (!this.validateEmail(updates.email)) {
-        throw new Error('Please enter a valid email address.');
+  static onAuthChange(cb) {
+    return onAuthStateChanged(auth, async (u) => {
+      if (!u) {
+        cacheUser(null);
+        return cb(null);
       }
-
-      const existingUser = this.users.find(u =>
-        u.email.toLowerCase() === updates.email.toLowerCase() && u.id !== userId
-      );
-      if (existingUser) {
-        throw new Error('An account with this email already exists.');
+      try {
+        const profile = await apiFetch('/auth/me', { auth: true });
+        cacheUser(profile);
+        cb(profile);
+      } catch {
+        cb(null);
       }
-    }
-
-    // Update user
-    this.users[userIndex] = {
-      ...this.users[userIndex],
-      ...updates,
-      id: userId, // Ensure ID doesn't change
-    };
-
-    // Update stored user
-    this.saveUser(this.users[userIndex]);
-
-    return this.sanitizeUser(this.users[userIndex]);
+    });
   }
 
-  static async changePassword(userId, currentPassword, newPassword) {
-    await this.delay(1000);
+  static async updateProfile(_uid, updates) {
+    await apiFetch('/profile', { method: 'PUT', auth: true, body: updates });
+    const profile = await this.fetchProfile();
+    cacheUser(profile);
+    return profile;
+  }
 
-    const user = this.users.find(u => u.id === userId);
-    if (!user) {
-      throw new Error('User not found.');
-    }
-
-    if (user.password !== currentPassword) {
-      throw new Error('Current password is incorrect.');
-    }
-
-    if (!this.validatePassword(newPassword)) {
-      throw new Error('New password must be at least 8 characters long and contain at least one number.');
-    }
-
-    // Update password
-    user.password = newPassword;
-    this.saveUser(user);
-
+  static async changePassword(_uid, currentPassword, newPassword) {
+    const u = auth.currentUser;
+    if (!u) throw new Error('Not signed in.');
+    if (newPassword.length < 8 || !/\d/.test(newPassword))
+      throw new Error('Password must be at least 8 characters and contain a number.');
+    const cred = EmailAuthProvider.credential(u.email, currentPassword);
+    await reauthenticateWithCredential(u, cred);
+    await updatePassword(u, newPassword);
     return { success: true };
   }
 
   static async resetPassword(email) {
-    await this.delay(1500);
-
-    const user = this.users.find(u => u.email.toLowerCase() === email.toLowerCase());
-    if (!user) {
-      throw new Error('No account found with this email address.');
-    }
-
-    // In a real app, this would send an email
-    console.log(`Password reset email sent to ${email}`);
-
-    return {
-      success: true,
-      message: 'Password reset instructions have been sent to your email.'
-    };
-  }
-  
-  // Session management
-  static createSession(user) {
-    return {
-      token: this.generateToken(),
-      userId: user.id,
-      createdAt: Date.now(),
-      expiresAt: Date.now() + this.SESSION_DURATION,
-    };
-  }
-
-  static isSessionValid(session) {
-    return session && Date.now() < session.expiresAt;
-  }
-
-  static generateToken() {
-    return 'token_' + Math.random().toString(36).substr(2) + Date.now().toString(36);
-  }
-
-  // Storage methods
-  static saveUser(user) {
-    try {
-      localStorage.setItem(this.USER_STORAGE_KEY, JSON.stringify(user));
-    } catch (error) {
-      console.warn('Failed to save user to localStorage:', error);
-    }
+    await sendPasswordResetEmail(auth, email);
+    return { success: true, message: 'Password reset email sent.' };
   }
 
   static getUser() {
     try {
-      const userData = localStorage.getItem(this.USER_STORAGE_KEY);
-      return userData ? JSON.parse(userData) : null;
-    } catch (error) {
-      console.warn('Failed to load user from localStorage:', error);
+      const data = localStorage.getItem(USER_CACHE_KEY);
+      return data ? JSON.parse(data) : null;
+    } catch {
       return null;
     }
   }
 
   static clearUser() {
-    try {
-      localStorage.removeItem(this.USER_STORAGE_KEY);
-    } catch (error) {
-      console.warn('Failed to clear user from localStorage:', error);
-    }
-  }
-
-  static saveSession(session) {
-    try {
-      localStorage.setItem(this.SESSION_STORAGE_KEY, JSON.stringify(session));
-    } catch (error) {
-      console.warn('Failed to save session to localStorage:', error);
-    }
-  }
-
-  static getSession() {
-    try {
-      const sessionData = localStorage.getItem(this.SESSION_STORAGE_KEY);
-      return sessionData ? JSON.parse(sessionData) : null;
-    } catch (error) {
-      console.warn('Failed to load session from localStorage:', error);
-      return null;
-    }
+    cacheUser(null);
   }
 
   static clearSession() {
-    try {
-      localStorage.removeItem(this.SESSION_STORAGE_KEY);
-    } catch (error) {
-      console.warn('Failed to clear session from localStorage:', error);
-    }
+    /* tokens managed by Firebase Auth; nothing to clear locally */
   }
 
-  // Validation methods
-  static validateEmail(email) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    return emailRegex.test(email);
-  }
-
-  static validatePassword(password) {
-    return password.length >= 8 && /\d/.test(password);
-  }
-
-  // Utility methods
-  static sanitizeUser(user) {
-    const { password, ...sanitizedUser } = user;
-    return sanitizedUser;
-  }
-
-  static delay(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms));
-  }
-
-  // Initialize auth state
   static async initializeAuth() {
-    const session = this.getSession();
-    const user = this.getUser();
-
-    if (session && user && this.isSessionValid(session)) {
-      return this.sanitizeUser(user);
-    }
-
-    // Clear invalid session
-    this.clearUser();
-    this.clearSession();
-    return null;
+    return new Promise((resolve) => {
+      const unsub = onAuthStateChanged(auth, async (u) => {
+        unsub();
+        if (!u) return resolve(null);
+        try {
+          const profile = await apiFetch('/auth/me', { auth: true });
+          cacheUser(profile);
+          resolve(profile);
+        } catch {
+          resolve(null);
+        }
+      });
+    });
   }
 }
 

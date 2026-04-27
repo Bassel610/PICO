@@ -1,4 +1,8 @@
-// Cart persistence and management service
+// Cart persistence and management service.
+// localStorage is the offline cache; when authenticated, syncFromServer/syncToServer
+// keep the backend Firestore cart in sync.
+import { apiFetch } from './httpClient.js';
+import { auth } from './firebase.js';
 
 export class CartService {
   static CART_STORAGE_KEY = 'picoCart';
@@ -278,6 +282,67 @@ export class CartService {
       console.warn('Failed to parse shared cart:', error);
       return [];
     }
+  }
+
+  // Backend sync (Firestore via /api/cart) — only runs when signed in.
+  static async syncFromServer() {
+    if (!auth.currentUser) return null;
+    const { items } = await apiFetch('/cart', { auth: true });
+    const cart = (items || []).map((i) => ({
+      id: i.productId,
+      name: i.name,
+      price: i.price,
+      originalPrice: i.originalPrice,
+      image: i.image,
+      category: i.category,
+      weight: i.weight,
+      stockQuantity: i.stockQuantity,
+      quantity: i.quantity,
+      addedAt: i.addedAt?._seconds ? i.addedAt._seconds * 1000 : Date.now(),
+    }));
+    this.saveCart(cart);
+    return cart;
+  }
+
+  static async addItemRemote(product, quantity = 1) {
+    if (!auth.currentUser) return;
+    await apiFetch('/cart', {
+      method: 'POST',
+      auth: true,
+      body: {
+        productId: product.id,
+        quantity,
+        name: product.name,
+        price: product.price,
+        originalPrice: product.originalPrice,
+        image: product.image,
+        category: product.category,
+        weight: product.weight,
+        stockQuantity: product.stockQuantity,
+      },
+    });
+  }
+
+  static async updateItemRemote(productId, quantity) {
+    if (!auth.currentUser) return;
+    await apiFetch(`/cart/${encodeURIComponent(productId)}`, {
+      method: 'PUT',
+      auth: true,
+      body: { quantity },
+    });
+  }
+
+  static async removeItemRemote(productId) {
+    if (!auth.currentUser) return;
+    await apiFetch(`/cart/${encodeURIComponent(productId)}`, {
+      method: 'DELETE',
+      auth: true,
+    });
+  }
+
+  static async clearRemote() {
+    if (!auth.currentUser) return;
+    await apiFetch('/cart', { method: 'DELETE', auth: true });
   }
 
   // Cart migration (for user login/logout)
