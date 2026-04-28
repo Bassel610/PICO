@@ -15,7 +15,32 @@
       "Bash(firebase firestore:databases:list --project data-nile-f1e10)",
       "Bash(firebase deploy *)",
       "Bash(curl -s http://localhost:4000/health)",
-      "Bash(curl -s \"http://localhost:4000/api/products?limit=3\")"
+      "Bash(curl -s \"http://localhost:4000/api/products?limit=3\")",
+      "Bash(taskkill //F //IM node.exe)",
+      "Bash(node --check src/index.js)",
+      "Bash(npx vite *)",
+      "Bash(node *)",
+      "Bash(netstat -ano)",
+      "Bash(taskkill //PID 15148 //F)",
+      "Bash(curl *)",
+      "Bash(taskkill //F //PID 30912)",
+      "Bash(npm start *)",
+      "Bash(sed -i \"s|import OrderHistoryPage from './OrderHistoryPage'|import OrderHistory from './OrderHistory'|g\" \"C:/Users/basel/appData/PICO/frontend/src/pages/Profile.jsx\")",
+      "Bash(sed -i \"s|<OrderHistoryPage onBack={onBack}|<OrderHistory onBack={onBack}|g\" \"C:/Users/basel/appData/PICO/frontend/src/pages/Profile.jsx\")",
+      "Bash(xargs sed *)",
+      "Bash(sed -i \"s/import AuthModal from '@\\\\/features\\\\/auth\\\\/Modal'/import Modal from '@\\\\/features\\\\/auth\\\\/Modal'/g\" components/layout/Navbar.jsx)",
+      "Bash(sed -i 's/<AuthModal /<Modal /g; s/<\\\\/AuthModal>/<\\\\/Modal>/g' components/layout/Navbar.jsx)",
+      "Bash(sed -i \"s/import ProductCard from '@\\\\/features\\\\/products\\\\/Card'/import Card from '@\\\\/features\\\\/products\\\\/Card'/g\" features/home/FeaturedProducts.jsx)",
+      "Bash(sed -i 's/<ProductCard /<Card /g' features/home/FeaturedProducts.jsx)",
+      "Bash(sed -i \"s/import CartSummary from '@\\\\/features\\\\/cart\\\\/Summary'/import Summary from '@\\\\/features\\\\/cart\\\\/Summary'/g\" pages/Cart.jsx)",
+      "Bash(sed -i \"s/import Modal from '@\\\\/features\\\\/auth\\\\/AuthModal'/import AuthModal from '@\\\\/features\\\\/auth\\\\/AuthModal'/g\" components/layout/Navbar.jsx)",
+      "Bash(sed -i 's/<Modal /<AuthModal /g; s/<\\\\/Modal>/<\\\\/AuthModal>/g' components/layout/Navbar.jsx)",
+      "Bash(sed -i \"s/import Card from '@\\\\/features\\\\/products\\\\/ProductCard'/import ProductCard from '@\\\\/features\\\\/products\\\\/ProductCard'/g\" features/home/FeaturedProducts.jsx)",
+      "Bash(sed -i \"s/import Card from '@\\\\/features\\\\/products\\\\/ProductCard'/import ProductCard from '@\\\\/features\\\\/products\\\\/ProductCard'/g\" pages/Products.jsx)",
+      "Bash(sed -i \"s/import Card from '@\\\\/features\\\\/products\\\\/ProductCard'/import ProductCard from '@\\\\/features\\\\/products\\\\/ProductCard'/g\" pages/ProductDetail.jsx)",
+      "Bash(sed -i 's/<\\\\/Card>/<\\\\/ProductCard>/g; s/<Card /<ProductCard /g' pages/ProductDetail.jsx)",
+      "Bash(sed -i 's/<\\\\/Card>/<\\\\/ProductCard>/g' pages/Products.jsx)",
+      "Bash(sed -i 's/<\\\\/Card>/<\\\\/ProductCard>/g' features/home/FeaturedProducts.jsx)"
     ]
   }
 }
