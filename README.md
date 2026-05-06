@@ -6,6 +6,7 @@
 
 **A modern, responsive e-commerce React application for fresh organic produce delivery**
 
+[![CI](https://github.com/Bassel610/PICO/actions/workflows/ci.yml/badge.svg)](https://github.com/Bassel610/PICO/actions/workflows/ci.yml)
 [![React](https://img.shields.io/badge/React-19.0.0-blue.svg)](https://reactjs.org/)
 [![Vite](https://img.shields.io/badge/Vite-6.1.0-646CFF.svg)](https://vitejs.dev/)
 [![Material-UI](https://img.shields.io/badge/Material--UI-6.4.3-0081CB.svg)](https://mui.com/)
