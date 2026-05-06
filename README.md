@@ -11,7 +11,7 @@
 [![Material-UI](https://img.shields.io/badge/Material--UI-6.4.3-0081CB.svg)](https://mui.com/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-[🚀 Live Demo](https://your-netlify-url.netlify.app) | [📖 Documentation](docs/README.md) | [👥 User Guide](docs/USER_GUIDE.md) | [🛠️ Dev Guide](docs/DEVELOPMENT.md) | [🚀 Deploy Guide](docs/DEPLOYMENT.md)
+[🚀 Live Demo](https://picco.netlify.app) | [📖 Documentation](docs/README.md) | [👥 User Guide](docs/USER_GUIDE.md) | [🛠️ Dev Guide](docs/DEVELOPMENT.md) | [🚀 Deploy Guide](docs/DEPLOYMENT.md)
 
 </div>
 
