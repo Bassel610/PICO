@@ -6,6 +6,7 @@
     "jsx": "preserve",
     "baseUrl": ".",
     "paths": {
+      "@/atoms/*": ["src/components/atoms/*"],
       "@/*": ["src/*"]
     },
     "checkJs": false

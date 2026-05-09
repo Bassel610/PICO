@@ -8,6 +8,7 @@ export default defineConfig({
 
   resolve: {
     alias: {
+      '@/atoms': fileURLToPath(new URL('./src/components/atoms', import.meta.url)),
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
