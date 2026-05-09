@@ -17,6 +17,7 @@ import FavoriteIcon from '@mui/icons-material/Favorite';
 import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
 import MenuIcon from '@mui/icons-material/Menu';
+import DashboardIcon from '@mui/icons-material/Dashboard';
 import { useMainContext } from '@/store/MainContext';
 import authService from '@/api/auth.service';
 import AuthModal from '@/components/auth/AuthModal';
@@ -152,7 +153,33 @@ export default function Navbar() {
         </IconButton>
       )}
 
-      <Stack direction="row" spacing={1}>
+      <Stack direction="row" spacing={1} alignItems="center">
+        <Box
+          component={Link}
+          to="/admin"
+            sx={{
+              display: { xs: 'none', sm: 'inline-flex' },
+              alignItems: 'center',
+              gap: 0.75,
+              px: 1.5,
+              py: 0.6,
+              mr: 0.5,
+              borderRadius: '8px 12px 12px 8px',
+              background: 'var(--color-primary)',
+              color: 'white',
+              fontSize: '0.78rem',
+              fontWeight: 700,
+              letterSpacing: '0.06em',
+              textTransform: 'uppercase',
+              textDecoration: 'none',
+              boxShadow: '0 6px 14px -6px var(--shadow-brand, rgba(166,26,53,0.4))',
+              transition: 'transform 160ms ease, box-shadow 160ms ease',
+              '&:hover': { transform: 'translateY(-1px)', boxShadow: '0 10px 22px -8px var(--shadow-brand, rgba(166,26,53,0.5))' },
+            }}
+          >
+          <DashboardIcon sx={{ fontSize: 16 }} />
+          Dashboard
+        </Box>
         <IconButton component={Link} to="/wishlist" sx={iconButtonStyles}>
           <Badge badgeContent={wishlist?.length || 0} color="primary">
             <FavoriteIcon sx={{ fontSize: { xs: 20, md: 24 } }} />
@@ -202,7 +229,7 @@ export default function Navbar() {
         <MenuItem onClick={goTo('/profile')}>My Profile</MenuItem>
         <MenuItem onClick={goTo('/orders')}>Order History</MenuItem>
         <MenuItem onClick={goTo('/wishlist')}>Wishlist</MenuItem>
-        {user?.isAdmin && <MenuItem onClick={goTo('/admin')}>Admin Dashboard</MenuItem>}
+        <MenuItem onClick={goTo('/admin')}>Dashboard</MenuItem>
         <Divider />
         <MenuItem onClick={handleLogout}>
           <Typography color="error">Sign Out</Typography>

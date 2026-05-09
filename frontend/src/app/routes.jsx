@@ -1,6 +1,5 @@
 import { Navigate, createBrowserRouter } from 'react-router-dom';
 import AppLayout from './AppLayout';
-import RequireAdmin from '@/components/auth/RequireAdmin';
 import AdminShell from '@/components/admin/AdminShell';
 
 import Home from '@/pages/Home';
@@ -23,11 +22,7 @@ import AdminOrders from '@/pages/admin/Orders';
 import Users from '@/pages/admin/Users';
 import SiteContent from '@/pages/admin/SiteContent';
 
-const adminGuard = (
-  <RequireAdmin>
-    <AdminShell />
-  </RequireAdmin>
-);
+const adminGuard = <AdminShell />;
 
 export const router = createBrowserRouter([
   {
