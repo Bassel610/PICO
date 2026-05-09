@@ -2,6 +2,11 @@ import { SEED_PRODUCTS, SEED_FILTERS_META } from './products.seed';
 import { SEED_CATEGORIES } from './categories.seed';
 import { SEED_ORDERS } from './orders.seed';
 import { SEED_HERO, SEED_BANNERS, SEED_TESTIMONIALS, SEED_PAGE_CONTENT } from './site-content.seed';
+import {
+  SEED_ADMIN_OVERVIEW,
+  SEED_ADMIN_ANALYTICS,
+  SEED_ADMIN_USERS,
+} from './admin.seed';
 
 const matchProduct = (path) => {
   const m = path.match(/^\/products\/([^/?]+)$/);
@@ -23,8 +28,29 @@ const matchProductsList = (path, query) => {
   return { products: list, total: list.length };
 };
 
+const matchAdminOrders = (path, query) => {
+  if (path !== '/admin/orders') return undefined;
+  const list = query?.status
+    ? SEED_ORDERS.filter((o) => o.status === query.status)
+    : SEED_ORDERS;
+  return { items: list };
+};
+
+const matchAdminUsers = (path, query) => {
+  if (path !== '/admin/users') return undefined;
+  const q = (query?.search || '').toLowerCase();
+  if (!q) return SEED_ADMIN_USERS;
+  return { items: SEED_ADMIN_USERS.items.filter((u) => u.email.toLowerCase().includes(q)) };
+};
+
+const matchAdminMetrics = (path, query) => {
+  if (path === '/admin/overview') return SEED_ADMIN_OVERVIEW(Number(query?.days) || 30);
+  if (path === '/admin/analytics') return SEED_ADMIN_ANALYTICS(Number(query?.days) || 30);
+  return undefined;
+};
+
 const STATIC_MAP = {
-  '/categories': () => SEED_CATEGORIES,
+  '/categories': () => ({ categories: SEED_CATEGORIES }),
   '/products/filters/meta': () => SEED_FILTERS_META,
   '/orders': () => SEED_ORDERS,
   '/cart': () => [],
@@ -45,5 +71,11 @@ export const resolveSeed = (path, query) => {
   if (search !== undefined) return search;
   const list = matchProductsList(path, query);
   if (list !== undefined) return list;
+  const adminOrders = matchAdminOrders(path, query);
+  if (adminOrders !== undefined) return adminOrders;
+  const adminUsers = matchAdminUsers(path, query);
+  if (adminUsers !== undefined) return adminUsers;
+  const adminMetrics = matchAdminMetrics(path, query);
+  if (adminMetrics !== undefined) return adminMetrics;
   return STATIC_MAP[path]?.() ?? null;
 };
