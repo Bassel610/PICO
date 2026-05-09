@@ -17,7 +17,7 @@ const AdminSidebar = ({ width, user, onItemClick, onLogout }) => (
       </Box>
     </Box>
     <Divider />
-    <Box sx={{ flex: 1, overflowY: 'auto' }}>
+    <Box sx={{ flex: 1, overflow: 'hidden' }}>
       <AdminNavList onItemClick={onItemClick} />
     </Box>
     <Divider />

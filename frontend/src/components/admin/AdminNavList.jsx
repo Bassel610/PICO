@@ -19,8 +19,10 @@ export const ADMIN_NAV_ITEMS = [
 const ITEM_SX = {
   mx: 1, mb: 0.5, borderRadius: 2,
   '&.active': {
-    backgroundColor: 'var(--color-primary)', color: 'white',
+    backgroundColor: 'var(--color-primary)',
+    color: 'white',
     '& .MuiListItemIcon-root': { color: 'white' },
+    '& .MuiListItemText-primary': { color: 'white' },
   },
 };
 
