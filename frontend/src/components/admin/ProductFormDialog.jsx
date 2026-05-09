@@ -11,7 +11,7 @@ const ProductFormDialog = ({ open, editing, setEditing, categories, onSave, busy
         <Grid item xs={12} md={8}><TextField label="Name" value={editing?.name || ''} onChange={fieldSetter(setEditing, 'name')} required fullWidth /></Grid>
         <Grid item xs={12} md={4}>
           <TextField select label="Category" value={editing?.category || ''} onChange={fieldSetter(setEditing, 'category')} required fullWidth>
-            {categories.map((c) => <MenuItem key={c.id} value={c.name}>{c.name}</MenuItem>)}
+            {(categories || []).map((c) => <MenuItem key={c.id} value={c.name}>{c.name}</MenuItem>)}
           </TextField>
         </Grid>
         <Grid item xs={6} md={3}><TextField label="Price" type="number" value={editing?.price ?? 0} onChange={fieldSetter(setEditing, 'price')} fullWidth /></Grid>
