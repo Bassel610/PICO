@@ -1,0 +1,30 @@
+export const CART_TEXT = {
+  title: 'Shopping Cart',
+  miniTitle: 'Cart',
+  emptyTitle: 'Your cart is empty',
+  emptyBody: 'Add some products to get started',
+  continueShopping: 'Continue Shopping',
+  reviewOrder: 'Review Your Order',
+  itemTotal: 'Item Total:',
+  qtyLabel: (q) => `Qty: ${q}`,
+  subtotalLabel: (count) => `Subtotal (${count} items)`,
+  subtotal: 'Subtotal',
+  shipping: 'Shipping',
+  tax: 'Tax',
+  total: 'Total',
+  free: 'FREE',
+  freeShippingQualified: 'You qualify for FREE shipping!',
+  freeShippingNeeded: (amount) => `Add $${amount.toFixed(2)} more for FREE shipping!`,
+  savingsLabel: (amount) => `You're saving $${amount.toFixed(2)} on this order!`,
+  checkout: 'Checkout',
+  viewCart: 'View Cart',
+  trustLine: 'Secure checkout • Free returns',
+  moreItems: (n) => `+${n} more items`,
+};
+
+export const CART_LIMITS = {
+  freeShippingThreshold: 50,
+  shippingFlat: 5.99,
+  taxRate: 0.08,
+  miniPreviewCount: 3,
+};

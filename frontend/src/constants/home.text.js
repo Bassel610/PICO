@@ -1,0 +1,53 @@
+export const HOME_TEXT = {
+  hero: {
+    overline: 'Welcome to Pico',
+    titleLeft: 'Fresh & ',
+    titleHighlight: 'Organic',
+    titleRight: ' Produce Delivered',
+    subtitle: 'Discover the finest selection of fresh fruits, vegetables, herbs, and honey. Sourced directly from local organic farms to your table.',
+    cta: 'Shop Now',
+    secondary: 'Learn More',
+    brand: 'Farm to Table Excellence',
+    alt: 'Pico Fresh Produce',
+  },
+  cta: {
+    overline: 'Start Your Healthy Journey',
+    title: 'Ready to Experience Fresh, Organic Goodness?',
+    subtitle: 'Join thousands of satisfied customers who have made the switch to organic. Get fresh, premium quality produce delivered right to your doorstep.',
+    primary: 'Start Shopping Now',
+    secondary: 'Learn More',
+    newsletterTitle: 'Get 20% Off Your First Order',
+    newsletterBody: 'Subscribe to our newsletter and receive exclusive offers, seasonal recipes, and the latest updates on our organic produce.',
+    emailPlaceholder: 'Enter your email address',
+    submit: 'Get My 20% Discount',
+    smallPrint: '* No spam, unsubscribe at any time. Terms and conditions apply.',
+  },
+  categories: {
+    subtitle: 'Shop by Category',
+    title: 'Explore Our Fresh Collections',
+    description: 'Browse through our carefully curated categories of organic produce and artisanal products.',
+    countLabel: (n) => `${n} items`,
+    cta: (name) => `Shop ${name}`,
+  },
+  featured: {
+    subtitle: 'Best Sellers',
+    title: 'Featured Products',
+    description: "Discover our most popular organic products, loved by customers for their exceptional quality and freshness.",
+    action: 'View All Products',
+    empty: 'Our catalog is being curated. Check back soon for hand-picked produce.',
+  },
+  testimonials: {
+    subtitle: 'Customer Reviews',
+    title: 'What Our Customers Say',
+    description: "Don't just take our word for it. Here's what our satisfied customers have to say about their Pico experience.",
+  },
+  why: {
+    subtitle: 'Why Pico',
+    title: 'What sets us apart',
+    description: 'A radar view of the six commitments we hold ourselves to — every order, every season.',
+  },
+  slider: {
+    empty: 'No featured products available',
+    cta: 'Shop Now',
+  },
+};
