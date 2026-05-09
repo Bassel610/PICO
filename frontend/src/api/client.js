@@ -1,28 +1,26 @@
 import { auth } from './firebase.js';
+import { resolveSeed } from '@/seeds';
 
 const BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000/api';
 
 async function authHeader() {
   const user = auth.currentUser;
   if (!user) return {};
-  const token = await user.getIdToken();
-  return { Authorization: `Bearer ${token}` };
+  try {
+    const token = await user.getIdToken();
+    return { Authorization: `Bearer ${token}` };
+  } catch {
+    return {};
+  }
 }
 
-/**
- * Thin fetch wrapper. Adds JSON headers, optional bearer token, and surfaces
- * structured error messages from the backend's `{error: {code, message}}`
- * envelope. Callers stay free of fetch boilerplate.
- *
- * @param {string} path - Path relative to `VITE_API_BASE_URL`.
- * @param {object} [opts]
- * @param {string} [opts.method='GET']
- * @param {unknown} [opts.body] - Plain object; will be JSON.stringify'd.
- * @param {boolean} [opts.auth=false] - Attach Firebase ID token.
- * @param {Record<string, string>} [opts.query] - Appended as URL query string.
- * @param {AbortSignal} [opts.signal]
- * @returns {Promise<any>} Parsed JSON response (null body returns null).
- */
+const isReadOnly = (method) => method === 'GET';
+
+const seedFallback = (path, query, method) => {
+  if (!isReadOnly(method)) return null;
+  return resolveSeed(path, query);
+};
+
 export async function apiFetch(path, opts = {}) {
   const { method = 'GET', body, auth: needsAuth = false, query, signal } = opts;
 
@@ -36,21 +34,28 @@ export async function apiFetch(path, opts = {}) {
   const headers = { 'Content-Type': 'application/json' };
   if (needsAuth) Object.assign(headers, await authHeader());
 
-  const res = await fetch(url.toString(), {
-    method,
-    headers,
-    body: body != null ? JSON.stringify(body) : undefined,
-    signal,
-  });
+  let res;
+  try {
+    res = await fetch(url.toString(), {
+      method,
+      headers,
+      body: body != null ? JSON.stringify(body) : undefined,
+      signal,
+    });
+  } catch (networkErr) {
+    const seed = seedFallback(path, query, method);
+    if (seed !== null) return seed;
+    throw networkErr;
+  }
 
   let data = null;
   try {
     data = await res.json();
-  } catch {
-    /* empty body */
-  }
+  } catch { /* empty body */ }
 
   if (!res.ok) {
+    const seed = seedFallback(path, query, method);
+    if (seed !== null) return seed;
     const message = data?.error?.message || data?.error || `Request failed: ${res.status}`;
     const err = new Error(message);
     err.status = res.status;
