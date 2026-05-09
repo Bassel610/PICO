@@ -20,13 +20,13 @@ import {
   removeWishlistItem,
   clearWishlist as clearWishlistRemote,
 } from '@/api/wishlist.api';
-import authService from '@/features/auth/authService';
+import authService from '@/api/auth.service';
 import {
   saveCart,
   saveWishlist,
   clearCartCache,
   clearWishlistCache,
-} from '@/features/cart/cart.storage';
+} from '@/lib/cart.storage';
 import { ACTIONS } from './actionTypes.js';
 import { mainReducer } from './reducer.js';
 import { initialState } from './initialState.js';

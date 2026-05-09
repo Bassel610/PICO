@@ -1,5 +1,5 @@
 import { ACTIONS } from './actionTypes.js';
-import { cartTotals } from '@/features/cart/cart.calc.js';
+import { cartTotals } from '@/lib/cart.calc';
 
 const recalcCart = (cart) => {
   const { count, subtotal } = cartTotals(cart);

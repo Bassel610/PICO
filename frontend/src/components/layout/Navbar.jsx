@@ -18,8 +18,8 @@ import ShoppingCartIcon from '@mui/icons-material/ShoppingCart';
 import AccountCircleOutlinedIcon from '@mui/icons-material/AccountCircleOutlined';
 import MenuIcon from '@mui/icons-material/Menu';
 import { useMainContext } from '@/store/MainContext';
-import authService from '@/features/auth/authService';
-import AuthModal from '@/features/auth/AuthModal';
+import authService from '@/api/auth.service';
+import AuthModal from '@/components/auth/AuthModal';
 import MobileNavDrawer from '@/components/layout/MobileNavDrawer';
 
 const CATEGORY_LINKS = ['Fruits', 'Veggies', 'Herbs', 'Honey', 'Gift'];

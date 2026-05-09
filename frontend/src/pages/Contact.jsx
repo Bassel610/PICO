@@ -114,7 +114,7 @@ const Contact = ({ onBack }) => {
 
         {/* Header */}
         <Box sx={{ textAlign: 'center', mb: 6 }}>
-          <Typography variant="h2" sx={{ fontWeight: 700, mb: 3, color: 'var(--color-primary)' }}>
+          <Typography variant="h2" sx={{ fontWeight: 700, mb: 3, color: "var(--color-primary)", fontSize: { xs: "1.875rem", sm: "2.5rem", md: "3.75rem" } }}>
             Get in Touch
           </Typography>
           <Typography variant="h6" sx={{ color: 'text.secondary', maxWidth: '600px', mx: 'auto' }}>
@@ -306,4 +306,4 @@ const Contact = ({ onBack }) => {
   );
 };
 
-export default ContactPage;
+export default Contact;

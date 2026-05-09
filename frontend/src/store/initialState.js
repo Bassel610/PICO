@@ -1,6 +1,6 @@
-import { loadCachedUser } from '@/features/auth/auth.cache.js';
-import { loadCart, loadWishlist } from '@/features/cart/cart.storage.js';
-import { cartTotals } from '@/features/cart/cart.calc.js';
+import { loadCachedUser } from '@/lib/auth.cache';
+import { loadCart, loadWishlist } from '@/lib/cart.storage';
+import { cartTotals } from '@/lib/cart.calc';
 
 const safeJSON = (key, fallback) => {
   try {

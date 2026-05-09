@@ -41,7 +41,8 @@ import {
   ArrowBack,
 } from '@mui/icons-material';
 import { useMainContext } from '@/store/MainContext';
-import ProductCard from '@/features/products/ProductCard';
+import ProductCard from '@/components/products/ProductCard';
+import ProductDetailSkeleton from '@/components/products/ProductDetailSkeleton';
 
 const ProductDetail = () => {
   const { id: productId } = useParams();
@@ -100,15 +101,7 @@ const ProductDetail = () => {
     .filter(p => p.category === product?.category && p.id !== product?.id)
     .slice(0, 4);
 
-  if (loading) {
-    return (
-      <Container maxWidth="lg" sx={{ py: 4 }}>
-        <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '400px' }}>
-          <Typography>Loading product...</Typography>
-        </Box>
-      </Container>
-    );
-  }
+  if (loading) return <ProductDetailSkeleton />;
 
   if (error || !product) {
     return (
@@ -375,7 +368,7 @@ const ProductDetail = () => {
 
               {/* Tags */}
               <Stack direction="row" spacing={1} sx={{ mb: 3, flexWrap: 'wrap', gap: 1 }}>
-                {product.tags.map((tag) => (
+                {(product.tags || []).map((tag) => (
                   <Chip
                     key={tag}
                     label={tag}
@@ -769,4 +762,4 @@ const ProductDetail = () => {
   );
 };
 
-export default ProductDetailPage;
+export default ProductDetail;

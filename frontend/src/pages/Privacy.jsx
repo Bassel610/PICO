@@ -41,7 +41,7 @@ const Privacy = ({ onBack }) => {
 
         {/* Header */}
         <Box sx={{ textAlign: 'center', mb: 6 }}>
-          <Typography variant="h2" sx={{ fontWeight: 700, mb: 2, color: 'var(--color-primary)' }}>
+          <Typography variant="h2" sx={{ fontWeight: 700, mb: 2, color: "var(--color-primary)", fontSize: { xs: "1.875rem", sm: "2.5rem", md: "3.75rem" } }}>
             Privacy Policy
           </Typography>
           <Typography variant="body1" color="text.secondary">
@@ -218,4 +218,4 @@ const Privacy = ({ onBack }) => {
   );
 };
 
-export default PrivacyPage;
+export default Privacy;

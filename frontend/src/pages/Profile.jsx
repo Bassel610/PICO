@@ -16,7 +16,7 @@ import {
   Security,
   Notifications,
 } from '@mui/icons-material';
-import ProfileView from '@/features/profile/Profile';
+import ProfileEditor from '@/components/profile/ProfileEditor';
 import OrderHistory from './OrderHistory';
 import { useMainContext } from '@/store/MainContext';
 
@@ -34,7 +34,7 @@ const Profile = ({ onBack }) => {
     {
       label: 'Profile',
       icon: <Person />,
-      component: <ProfileView />,
+      component: <ProfileEditor />,
     },
     {
       label: 'Orders',
@@ -106,7 +106,7 @@ const Profile = ({ onBack }) => {
       <Container maxWidth="lg">
         {/* Header */}
         <Box sx={{ mb: 4 }}>
-          <Typography variant="h3" sx={{ fontWeight: 700, mb: 1 }}>
+          <Typography variant="h3" sx={{ fontWeight: 700, mb: 1, fontSize: { xs: "1.75rem", sm: "2.25rem", md: "3rem" } }}>
             Account Settings
           </Typography>
           <Typography variant="body1" color="text.secondary">
@@ -164,4 +164,4 @@ const Profile = ({ onBack }) => {
   );
 };
 
-export default ProfilePage;
+export default Profile;

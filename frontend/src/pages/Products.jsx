@@ -33,9 +33,9 @@ import {
   Close,
 } from '@mui/icons-material';
 import { useMainContext } from '@/store/MainContext';
-import ProductCard from '@/features/products/ProductCard';
-import SectionHeader from '@/components/SectionHeader';
-import Filters from '@/features/products/Filters';
+import ProductCard from '@/components/products/ProductCard';
+import SectionHeader from '@/atoms/SectionHeader';
+import Filters from '@/components/products/Filters';
 
 const Products = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -515,4 +515,4 @@ const Products = () => {
   );
 };
 
-export default ProductsPage;
+export default Products;

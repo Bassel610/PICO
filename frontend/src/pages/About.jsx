@@ -92,7 +92,7 @@ const About = ({ onBack }) => {
 
         {/* Hero Section */}
         <Box sx={{ textAlign: 'center', mb: 6 }}>
-          <Typography variant="h2" sx={{ fontWeight: 700, mb: 3, color: 'var(--color-primary)' }}>
+          <Typography variant="h2" sx={{ fontWeight: 700, mb: 3, color: "var(--color-primary)", fontSize: { xs: "1.875rem", sm: "2.5rem", md: "3.75rem" } }}>
             About Pico Fresh
           </Typography>
           <Typography variant="h5" sx={{ mb: 4, color: 'text.secondary', maxWidth: '800px', mx: 'auto' }}>
@@ -214,4 +214,4 @@ const About = ({ onBack }) => {
   );
 };
 
-export default AboutPage;
+export default About;

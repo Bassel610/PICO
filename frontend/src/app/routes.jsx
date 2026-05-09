@@ -1,7 +1,7 @@
 import { Navigate, createBrowserRouter } from 'react-router-dom';
 import AppLayout from './AppLayout';
-import RequireAdmin from '@/features/auth/RequireAdmin';
-import Layout from '@/features/admin/components/Layout';
+import RequireAdmin from '@/components/auth/RequireAdmin';
+import AdminShell from '@/components/admin/AdminShell';
 
 import Home from '@/pages/Home';
 import Products from '@/pages/Products';
@@ -16,16 +16,16 @@ import Contact from '@/pages/Contact';
 import Privacy from '@/pages/Privacy';
 import Terms from '@/pages/Terms';
 
-import Dashboard from '@/features/admin/pages/Dashboard';
-import AdminProducts from '@/features/admin/pages/Products';
-import Categories from '@/features/admin/pages/Categories';
-import AdminOrders from '@/features/admin/pages/Orders';
-import Users from '@/features/admin/pages/Users';
-import SiteContent from '@/features/admin/pages/SiteContent';
+import Dashboard from '@/pages/admin/Dashboard';
+import AdminProducts from '@/pages/admin/Products';
+import Categories from '@/pages/admin/Categories';
+import AdminOrders from '@/pages/admin/Orders';
+import Users from '@/pages/admin/Users';
+import SiteContent from '@/pages/admin/SiteContent';
 
 const adminGuard = (
   <RequireAdmin>
-    <Layout />
+    <AdminShell />
   </RequireAdmin>
 );
 
