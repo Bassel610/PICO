@@ -7,19 +7,6 @@ import {
   searchProducts as apiSearchProducts,
 } from '@/api/products.api';
 import { listCategories } from '@/api/categories.api';
-import {
-  fetchCart,
-  addCartItem,
-  updateCartItem,
-  removeCartItem,
-  clearCart as clearCartRemote,
-} from '@/api/cart.api';
-import {
-  fetchWishlist,
-  addWishlistItem,
-  removeWishlistItem,
-  clearWishlist as clearWishlistRemote,
-} from '@/api/wishlist.api';
 import authService from '@/api/auth.service';
 import {
   saveCart,
@@ -81,27 +68,6 @@ export function MainProvider({ children }) {
     return unsub;
   }, []);
 
-  // Sync cart/wishlist from backend when the user signs in.
-  useEffect(() => {
-    if (!state.isAuthenticated) return undefined;
-    let cancelled = false;
-    (async () => {
-      try {
-        const [cart, wishlist] = await Promise.all([fetchCart(), fetchWishlist()]);
-        if (cancelled) return;
-        if (cart) dispatch({ type: ACTIONS.SET_CART, payload: normalizeRemoteCart(cart) });
-        if (wishlist) {
-          dispatch({ type: ACTIONS.SET_WISHLIST, payload: normalizeRemoteWishlist(wishlist) });
-        }
-      } catch (e) {
-        console.warn('Cart/wishlist sync failed:', e);
-      }
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, [state.isAuthenticated]);
-
   // ---- Cart actions --------------------------------------------------
   // Action creators are wrapped in useCallback so consumers can list them in
   // useEffect deps without re-firing on every render. dispatch is already
@@ -109,36 +75,29 @@ export function MainProvider({ children }) {
 
   const addToCart = useCallback((product, quantity = 1) => {
     dispatch({ type: ACTIONS.ADD_TO_CART, payload: { ...product, quantity } });
-    addCartItem(product, quantity).catch((e) => console.warn('cart add remote:', e));
   }, []);
   const removeFromCart = useCallback((productId) => {
     dispatch({ type: ACTIONS.REMOVE_FROM_CART, payload: productId });
-    removeCartItem(productId).catch((e) => console.warn('cart remove remote:', e));
   }, []);
   const updateCartQuantity = useCallback((productId, quantity) => {
     dispatch({ type: ACTIONS.UPDATE_CART_QUANTITY, payload: { id: productId, quantity } });
-    updateCartItem(productId, quantity).catch((e) => console.warn('cart update remote:', e));
   }, []);
   const clearCart = useCallback(() => {
     dispatch({ type: ACTIONS.CLEAR_CART });
     clearCartCache();
-    clearCartRemote().catch((e) => console.warn('cart clear remote:', e));
   }, []);
 
   // ---- Wishlist actions ----------------------------------------------
 
   const addToWishlist = useCallback((product) => {
     dispatch({ type: ACTIONS.ADD_TO_WISHLIST, payload: product });
-    addWishlistItem(product).catch((e) => console.warn('wishlist add remote:', e));
   }, []);
   const removeFromWishlist = useCallback((productId) => {
     dispatch({ type: ACTIONS.REMOVE_FROM_WISHLIST, payload: productId });
-    removeWishlistItem(productId).catch((e) => console.warn('wishlist remove remote:', e));
   }, []);
   const clearWishlist = useCallback(() => {
     dispatch({ type: ACTIONS.CLEAR_WISHLIST });
     clearWishlistCache();
-    clearWishlistRemote().catch((e) => console.warn('wishlist clear remote:', e));
   }, []);
 
   // ---- User ----------------------------------------------------------
@@ -275,30 +234,6 @@ export const useMainContext = () => {
 };
 
 // ---- Helpers --------------------------------------------------------------
-
-const normalizeRemoteCart = (items) =>
-  (items || []).map((i) => ({
-    id: i.productId ?? i.id,
-    name: i.name,
-    price: i.price,
-    originalPrice: i.originalPrice,
-    image: i.image,
-    category: i.category,
-    weight: i.weight,
-    stockQuantity: i.stockQuantity,
-    quantity: i.quantity,
-  }));
-
-const normalizeRemoteWishlist = (items) =>
-  (items || []).map((i) => ({
-    id: i.productId ?? i.id,
-    name: i.name,
-    price: i.price,
-    originalPrice: i.originalPrice,
-    image: i.image,
-    category: i.category,
-    rating: i.rating,
-  }));
 
 const detectCardType = (number) => {
   const n = number.replace(/\s/g, '');

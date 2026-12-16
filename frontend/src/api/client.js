@@ -1,18 +1,8 @@
-import { auth } from './firebase.js';
 import { resolveSeed } from '@/seeds';
 
-const BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:4000/api';
-
-async function authHeader() {
-  const user = auth.currentUser;
-  if (!user) return {};
-  try {
-    const token = await user.getIdToken();
-    return { Authorization: `Bearer ${token}` };
-  } catch {
-    return {};
-  }
-}
+// Empty when no backend is deployed: reads are then served from the seed data.
+const BASE =
+  import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? 'http://localhost:4000/api' : '');
 
 const isReadOnly = (method) => method === 'GET';
 
@@ -22,7 +12,13 @@ const seedFallback = (path, query, method) => {
 };
 
 export async function apiFetch(path, opts = {}) {
-  const { method = 'GET', body, auth: needsAuth = false, query, signal } = opts;
+  const { method = 'GET', body, query, signal } = opts;
+
+  if (!BASE) {
+    const seed = seedFallback(path, query, method);
+    if (seed !== null) return seed;
+    throw new Error('This action is not available in the demo.');
+  }
 
   const url = new URL(`${BASE}${path}`, window.location.origin);
   if (query) {
@@ -32,7 +28,6 @@ export async function apiFetch(path, opts = {}) {
   }
 
   const headers = { 'Content-Type': 'application/json' };
-  if (needsAuth) Object.assign(headers, await authHeader());
 
   let res;
   try {

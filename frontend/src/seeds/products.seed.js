@@ -1,3 +1,5 @@
+import { placeholder } from './placeholder';
+
 const ORIGIN_BY_CATEGORY = {
   Fruits: 'Sourced from local family orchards',
   Veggies: 'Hand-picked from organic farms',
@@ -67,9 +69,41 @@ const PRODUCT_DATA = [
   ['p-berries', 'Frozen Mixed Berries', 'Frozen', 5.99, null, '16oz', 4.6, 58, 30, false],
 ];
 
-const placeholder = (name, suffix = '') => {
-  const safe = encodeURIComponent(name + (suffix ? ` ${suffix}` : ''));
-  return `https://placehold.co/600x600/A61A35/fff?text=${safe}`;
+const EMOJI_BY_ID = {
+  'p-banana': '🍌',
+  'p-orange': '🍊',
+  'p-mango': '🥭',
+  'p-strawberry': '🍓',
+  'p-blueberry': '🫐',
+  'p-pear': '🍐',
+  'p-grape': '🍇',
+  'p-pineapple': '🍍',
+  'p-tomato': '🍅',
+  'p-cucumber': '🥒',
+  'p-lettuce': '🥬',
+  'p-spinach': '🥬',
+  'p-carrot': '🥕',
+  'p-kale': '🥬',
+  'p-bellpepper': '🫑',
+  'p-avocado': '🥑',
+  'p-cheese': '🧀',
+  'p-eggs': '🥚',
+  'p-butter': '🧈',
+  'p-bread': '🍞',
+  'p-bagel': '🥯',
+  'p-croissant': '🥐',
+  'p-chicken': '🍗',
+  'p-shrimp': '🦐',
+  'p-rice': '🍚',
+  'p-pasta': '🍝',
+  'p-olive-oil': '🫒',
+  'p-honey': '🍯',
+  'p-orange-juice': '🍊',
+  'p-coffee': '☕',
+  'p-tea': '🍵',
+  'p-icecream': '🍨',
+  'p-pizza': '🍕',
+  'p-berries': '🫐',
 };
 
 export const SEED_PRODUCTS = PRODUCT_DATA.map(
@@ -88,8 +122,8 @@ export const SEED_PRODUCTS = PRODUCT_DATA.map(
     featured,
     isOrganic: ['Fruits', 'Veggies', 'Dairy'].includes(category),
     organic: ['Fruits', 'Veggies', 'Dairy'].includes(category),
-    image: placeholder(name),
-    images: [placeholder(name), placeholder(name, 'fresh'), placeholder(name, 'detail')],
+    image: placeholder(name, category, EMOJI_BY_ID[id]),
+    images: [placeholder(name, category, EMOJI_BY_ID[id])],
     description: `${name} — ${ORIGIN_BY_CATEGORY[category] || 'Hand-picked for quality.'} Crisp, flavorful, and ready for your table.`,
     origin: ORIGIN_BY_CATEGORY[category] || '—',
     brand: 'Pico Farms',

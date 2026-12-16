@@ -25,10 +25,10 @@ import {
   ShoppingCart,
 } from '@mui/icons-material';
 import { useMainContext } from '@/store/MainContext';
-import { listMyOrders, computeOrderStatistics } from '@/api/orders.api';
+import { computeOrderStatistics } from '@/api/orders.api';
 
 const OrderHistory = ({ onBack }) => {
-  const { orderHistory, setOrderHistory } = useMainContext();
+  const { orderHistory } = useMainContext();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
   const [expandedOrder, setExpandedOrder] = useState(null);
@@ -38,18 +38,10 @@ const OrderHistory = ({ onBack }) => {
     loadOrders();
   }, [orderHistory]);
 
-  const loadOrders = async () => {
-    try {
-      setLoading(true);
-      const userOrders = await listMyOrders();
-      setOrders(userOrders);
-      setOrderHistory(userOrders);
-      setStatistics(computeOrderStatistics(userOrders));
-    } catch (error) {
-      console.error('Failed to load orders:', error);
-    } finally {
-      setLoading(false);
-    }
+  const loadOrders = () => {
+    setOrders(orderHistory);
+    setStatistics(computeOrderStatistics(orderHistory));
+    setLoading(false);
   };
 
   const handleExpandOrder = (orderId) => {

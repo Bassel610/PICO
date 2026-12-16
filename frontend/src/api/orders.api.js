@@ -1,26 +1,10 @@
-import { apiFetch } from './client.js';
-
-// ---- Customer endpoints ----
-
-export const createOrder = (body) =>
-  apiFetch('/orders', { method: 'POST', auth: true, body });
-
-export const getOrder = (id) =>
-  apiFetch(`/orders/${encodeURIComponent(id)}`, { auth: true });
-
-export const listMyOrders = async () => {
-  const { orders } = await apiFetch('/orders', { auth: true });
-  return orders || [];
-};
-
-export const cancelOrder = (id, reason) =>
-  apiFetch(`/orders/${encodeURIComponent(id)}/cancel`, {
-    method: 'POST',
-    auth: true,
-    body: { reason },
-  });
-
-// ---- Pure helpers (no network) ----
+// Orders are kept in this browser (see orderHistory in the store).
+export const createOrder = async (payload) => ({
+  ...payload,
+  id: `ORD-${Date.now()}`,
+  status: 'confirmed',
+  createdAt: new Date().toISOString(),
+});
 
 const STATUS_NOTES = {
   confirmed: 'Order confirmed and being prepared',

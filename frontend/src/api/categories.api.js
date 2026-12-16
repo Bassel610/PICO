@@ -9,10 +9,10 @@ export const getCategory = (id) => apiFetch(`/categories/${encodeURIComponent(id
 
 // Admin
 export const createCategory = (body) =>
-  apiFetch('/categories', { method: 'POST', auth: true, body });
+  apiFetch('/categories', { method: 'POST', body });
 
 export const updateCategory = (id, body) =>
-  apiFetch(`/categories/${encodeURIComponent(id)}`, { method: 'PUT', auth: true, body });
+  apiFetch(`/categories/${encodeURIComponent(id)}`, { method: 'PUT', body });
 
 export const deleteCategory = (id) =>
-  apiFetch(`/categories/${encodeURIComponent(id)}`, { method: 'DELETE', auth: true });
+  apiFetch(`/categories/${encodeURIComponent(id)}`, { method: 'DELETE' });

@@ -9,4 +9,4 @@ export const listSiteContent = async () => {
 
 // Admin
 export const upsertSiteContent = (slug, body) =>
-  apiFetch(`/site-content/${encodeURIComponent(slug)}`, { method: 'PUT', auth: true, body });
+  apiFetch(`/site-content/${encodeURIComponent(slug)}`, { method: 'PUT', body });

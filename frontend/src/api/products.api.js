@@ -55,14 +55,14 @@ export const getFiltersMeta = () => apiFetch('/products/filters/meta');
 // ---- Admin mutations ----
 
 export const createProduct = (body) =>
-  apiFetch('/products', { method: 'POST', auth: true, body }).finally(clearProductCache);
+  apiFetch('/products', { method: 'POST', body }).finally(clearProductCache);
 
 export const updateProduct = (id, body) =>
-  apiFetch(`/products/${encodeURIComponent(id)}`, { method: 'PUT', auth: true, body }).finally(
+  apiFetch(`/products/${encodeURIComponent(id)}`, { method: 'PUT', body }).finally(
     clearProductCache
   );
 
 export const deleteProduct = (id) =>
-  apiFetch(`/products/${encodeURIComponent(id)}`, { method: 'DELETE', auth: true }).finally(
+  apiFetch(`/products/${encodeURIComponent(id)}`, { method: 'DELETE' }).finally(
     clearProductCache
   );
